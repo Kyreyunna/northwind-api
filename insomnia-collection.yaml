@@ -1,0 +1,208 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Northwind API
+meta:
+  id: wrk_1607cc01f4504d3d9744eb0798d404ea
+  created: 1797024440886
+  modified: 1797024440886
+  description: ""
+collection:
+  - url: http://localhost:8080/api/products
+    name: All products
+    meta:
+      id: req_e882ef193d444fcb89302f46e97df005
+      created: 1797024530856
+      modified: 1797024571999
+      isPrivate: false
+      description: ""
+      sortKey: -1797024530856
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products/2
+    name: Product 2
+    meta:
+      id: req_1d872a32e7bb4c46ab58a1365e2d87ec
+      created: 1797024623551
+      modified: 1797024670294
+      isPrivate: false
+      description: ""
+      sortKey: -1797024623551
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products/99
+    name: Product 99(why no 404?)
+    meta:
+      id: req_46b908b18b2643db823fbaa724111e66
+      created: 1797024691981
+      modified: 1797024819678
+      isPrivate: false
+      description: ""
+      sortKey: -1797024691981
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: (Insert) Product
+    meta:
+      id: req_5882a357ccb846948908a0ea953145ea
+      created: 1797024820896
+      modified: 1797025193883
+      isPrivate: false
+      description: ""
+      sortKey: -1797024820896
+    method: POST
+    body:
+      mimeType: application/json
+      text: '{ "productName": "Mishi Kobe Niku", "unitPrice": 97.00 }'
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: All Products(New List)
+    meta:
+      id: req_41234fd423ad4d1dadb5b9e285492dc4
+      created: 1797025978444
+      modified: 1797026017870
+      isPrivate: false
+      description: ""
+      sortKey: -1797025978444
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: "All products in Northwind  "
+    meta:
+      id: req_3e736e2345ed47fdb4fde33c1a675084
+      created: 1797278830888
+      modified: 1797279015693
+      isPrivate: false
+      description: ""
+      sortKey: -1797278830888
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products/2
+    name: Product with Product ID 2
+    meta:
+      id: req_0dd69fdaf7d04ad093a987a1c2225e38
+      created: 1797279030388
+      modified: 1797279312247
+      isPrivate: false
+      description: ""
+      sortKey: -1797279030388
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products/999
+    name: 404 Not found
+    meta:
+      id: req_3140e72a14b140b8a0494c6e541fe4c3
+      created: 1797279330732
+      modified: 1797279364413
+      isPrivate: false
+      description: ""
+      sortKey: -1797279330732
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_06e57f44c41049635c2b5d858799d09a6c9614aa
+    created: 1797024440895
+    modified: 1797024440895
+    isPrivate: false
