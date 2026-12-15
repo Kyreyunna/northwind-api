@@ -3,11 +3,8 @@ package com.pluralsight.northwindapi.service;
 import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.repository.ProductRepository;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
-
-import static jdk.internal.org.jline.reader.impl.LineReaderImpl.CompletionType.List;
 
 @Service
 public class ProductService {
@@ -24,6 +21,23 @@ public class ProductService {
 
     public Optional<Product> getProductById(int id){
         return productRepository.findById(id);
+    }
+
+    public Product addProduct(Product product){
+        return productRepository.save(product);
+    }
+
+    public boolean productExists(int id){
+        return productRepository.existsById(id);
+    }
+
+    public Product updateProduct(int id, Product product){
+        product.setProductId(id);
+        return product;
+    }
+
+    public void deleteProduct(int id){
+        productRepository.deleteById(id);
     }
 
 }
