@@ -2,6 +2,7 @@ package com.pluralsight.northwindapi.controller;
 
 import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.service.ProductService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -33,4 +34,11 @@ public class ProductController {
 
         return ResponseEntity.notFound().build();
     }
+
+    @PostMapping
+    public ResponseEntity<Product> addProduct (@RequestBody Product product){
+        Product savedProduct = productService.addProduct(product);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
+    }
+
 }
