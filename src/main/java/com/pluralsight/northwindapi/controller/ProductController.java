@@ -41,4 +41,9 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
+    @GetMapping("/search")
+    public List<Product> searchProducts (@RequestParam String name){
+        return productService.searchByName(name);
+    }
+
 }

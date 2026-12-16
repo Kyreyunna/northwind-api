@@ -33,11 +33,17 @@ public class ProductService {
 
     public Product updateProduct(int id, Product product){
         product.setProductId(id);
-        return product;
+        return productRepository.save(product);
     }
 
     public void deleteProduct(int id){
         productRepository.deleteById(id);
     }
+
+    public List<Product> searchByName(String name){
+        return productRepository.findByProductNameContainingIgnoreCase(name);
+    }
+
+
 
 }
