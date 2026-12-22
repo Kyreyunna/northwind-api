@@ -4,6 +4,7 @@ import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
@@ -38,6 +39,7 @@ public class ProductController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct (@RequestBody Product product){
         Product savedProduct = productService.addProduct(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
@@ -50,6 +52,7 @@ public class ProductController {
 
     // PUT /api/products/201 → 200 and the changed product; PUT /api/products/9999 → 404
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> updateProduct(@PathVariable int id, @RequestBody Product product) {
         if (!productService.productExists(id)) {
             return ResponseEntity.notFound().build();
@@ -60,6 +63,7 @@ public class ProductController {
 
     // DELETE /api/products/201 → 204 No Content; DELETE /api/products/9999 → 404
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
         if (!productService.productExists(id)) {
             return ResponseEntity.notFound().build();
