@@ -19,6 +19,8 @@ public class ProductController {
 
     }
 
+
+
     @GetMapping
     public List<Product> getAllProducts() {
         return productService.getAllProducts();
@@ -44,6 +46,26 @@ public class ProductController {
     @GetMapping("/search")
     public List<Product> searchProducts (@RequestParam String name){
         return productService.searchByName(name);
+    }
+
+    // PUT /api/products/201 → 200 and the changed product; PUT /api/products/9999 → 404
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> updateProduct(@PathVariable int id, @RequestBody Product product) {
+        if (!productService.productExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        Product updatedProduct = productService.updateProduct(id, product);
+        return ResponseEntity.ok(updatedProduct);
+    }
+
+    // DELETE /api/products/201 → 204 No Content; DELETE /api/products/9999 → 404
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
+        if (!productService.productExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

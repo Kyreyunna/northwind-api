@@ -14,7 +14,7 @@ public class Order {
     Integer orderId;
 
     @Column(name = "CustomerID")
-    String customerID;
+    String customerId;
 
     @Column(name = "EmployeeID")
     Integer employeeId;
@@ -63,12 +63,12 @@ public class Order {
         this.orderId = orderId;
     }
 
-    public String getCustomerID() {
-        return customerID;
+    public String getCustomerId() {
+        return customerId;
     }
 
-    public void setCustomerID(String customerID) {
-        this.customerID = customerID;
+    public void setCustomerID(String customerId) {
+        this.customerId = customerId;
     }
 
     public Integer getEmployeeId() {
