@@ -47,11 +47,11 @@ public class OrderService {
         orderRepository.deleteById(id);
     }
 
-    public List<Order> searchByCustomer(String customerId){
+    public Optional<Order> searchByCustomer(String customerId){
         return orderRepository.findByCustomerId(customerId);
     }
 
-    public List<Order> searchByEmployee(String employeeId){
+    public Optional<Order> searchByEmployee(String employeeId){
         return orderRepository.findByEmployeeId(employeeId);
     }
 
