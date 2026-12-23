@@ -21,6 +21,17 @@ public class OrderController {
         this.orderService = orderService;
     }
 
+    @GetMapping("/{id}/details")
+    public ResponseEntity<Order> getOrderDetailsById(@PathVariable int orderId) {
+        Optional<Order> order = orderService.getOrderDetails(orderId);
+
+        if (order.isPresent()) {
+            return ResponseEntity.ok(order.get());
+        }
+
+        return ResponseEntity.notFound().build();
+    }
+
     @GetMapping
     public List<Order> getAllOrders() {
         return orderService.getAllOrders();

@@ -18,7 +18,7 @@ public class OrderService {
         this.orderDetailRepository = orderDetailRepository;
     }
 
-    public List<Order> getOrderDetails(int orderId){
+    public Optional<Order> getOrderDetails(int orderId){
         return orderDetailRepository.findByOrderId(orderId);
     }
 
